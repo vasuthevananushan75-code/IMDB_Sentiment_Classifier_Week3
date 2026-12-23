@@ -1,394 +1,209 @@
-﻿# 
+﻿
+# NeuroNLP - Semantic Text Intelligence & Sentiment Studio
 
-# \# IMDB Movie Review Sentiment Classifier
+## Project Overview
 
-# 
+NeuroNLP is a Machine Learning and Natural Language Processing project that classifies movie and product reviews as Positive or Negative.
 
-# \## Project Overview
+This project was developed in three stages:
+- Week 1: Baseline sentiment classification using CountVectorizer and Logistic Regression.
+- Week 2: Improved sentiment classification using TF-IDF, n-grams and model evaluation.
+- Week 3: An interactive Streamlit web application for single-review and batch CSV sentiment analysis.
 
-# 
+## Dataset
 
-# This project uses Machine Learning and Natural Language Processing (NLP) to classify IMDB movie reviews as Positive or Negative.
+- IMDB Dataset of 50K Movie Reviews
+- Total reviews: 50,000
+- Positive reviews: 25,000
+- Negative reviews: 25,000
 
-# 
+## Technologies Used
 
-# The project was developed in two stages. Week 1 used CountVectorizer and Logistic Regression, while Week 2 improved the model using TF-IDF, n-grams, and different classification algorithms.
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Matplotlib
+- Seaborn
+- Streamlit
+- Joblib
 
-# 
+## Week 1 - Baseline Model
 
-# \## Dataset
+- Text cleaning and preprocessing
+- CountVectorizer
+- Logistic Regression
+- Train-test split (80:20)
 
-# 
+Baseline Test Accuracy: 87.55%
 
-# \- Dataset: IMDB Dataset of 50K Movie Reviews
+## Week 2 - Better Features and Honest Evaluation
 
-# \- Total reviews: 50,000
+Implemented TF-IDF vectorization with unigrams and bigrams.
 
-# \- Positive reviews: 25,000
+Compared three models:
 
-# \- Negative reviews: 25,000
+| Model | Accuracy |
+|---|---:|
+| TF-IDF + Logistic Regression | 90.07% |
+| TF-IDF + Bigrams + Logistic Regression | 90.67% |
+| TF-IDF + Multinomial Naive Bayes | 88.09% |
 
-# 
+### Best Model
 
-# \## Technologies Used
+TF-IDF Unigrams + Bigrams + Logistic Regression
 
-# 
+- Accuracy: 90.67%
+- Precision: 89.83%
+- Recall: 91.88%
+- F1 Score: 90.85%
 
-# \- Python
+The best model improved accuracy by 3.12 percentage points compared with Week 1.
 
-# \- Pandas
+## Week 3 - Sentiment Analyzer Web App with Streamlit
 
-# \- NumPy
+Developed an interactive web application using the saved Week 2 machine learning pipeline.
 
-# \- Scikit-learn
+### Single Review Analysis
 
-# \- Matplotlib
+- Enter a movie or product review.
+- Predict Positive or Negative sentiment.
+- Display prediction confidence.
+- Show a coloured result box.
+- Validate empty and short reviews.
 
-# \- Seaborn
+### Batch CSV Analysis
 
-# \- Joblib
+- Upload CSV files containing multiple reviews.
+- Select the review column from a dropdown.
+- Predict sentiment for every valid row.
+- Display positive and negative review counts.
+- Show a sentiment distribution chart.
+- Download prediction results as a CSV file.
 
-# 
+### Input Validation and Error Handling
 
-# \## Week 1 – Baseline Model
+The application handles:
 
-# 
+- Empty review input.
+- Reviews containing fewer than three words.
+- Empty CSV files.
+- Invalid file types.
+- Blank review rows.
+- CSV parsing errors.
 
-# The first version used:
+Blank review rows are excluded from prediction and reported to the user.
 
-# 
+### Testing Results
 
-# 1\. Data loading and exploration
+A sample CSV containing 20 movie reviews was tested successfully.
 
-# 2\. Text cleaning
+- Total valid reviews: 20
+- Positive predictions: 10
+- Negative predictions: 10
 
-# 3\. Label encoding
+Additional tests were performed for blank rows, empty files, invalid file types and short text inputs.
 
-# 4\. Train-test split (80:20)
+## Saved Machine Learning Pipeline
 
-# 5\. CountVectorizer (10,000 features)
+The best Week 2 model was saved using Joblib.
 
-# 6\. Logistic Regression
+File: `sentiment_pipeline.joblib`
 
-# 7\. Model evaluation
+The pipeline is loaded using Streamlit's `st.cache_resource` to avoid reloading the model on every interaction.
 
-# 
+## Project Structure
 
-# \*\*Week 1 Test Accuracy: 87.55%\*\*
+```text
+IMDB_Sentiment_Classifier/
+│
+├── data/
+│   └── IMDB Dataset.csv
+│
+├── app.py
+├── sentiment_classifier.py
+├── week2_sentiment.py
+│
+├── sentiment_pipeline.joblib
+├── sentiment_model.pkl
+├── vectorizer.pkl
+│
+├── sample_reviews.csv
+├── blank_reviews.csv
+│
+├── week2_model_comparison.csv
+├── week2_confusion_matrix.png
+├── week2_top_words.png
+├── week2_wrong_predictions.csv
+│
+├── requirements.txt
+└── README.md
+```
 
-# 
+## How to Run the Project
 
-# \## Week 2 – Better Features and Honest Evaluation
+### 1. Clone the Repository
 
-# 
+```bash
+git clone https://github.com/vasuthevananushan75-code/IMDB_Sentiment_Classifier.git
 
-# The second version improved the sentiment classifier using TF-IDF and word-pair features.
+cd IMDB_Sentiment_Classifier
+```
 
-# 
+### 2. Create a Virtual Environment
 
-# \### Feature Engineering
+```bash
+python -m venv venv
+```
 
-# 
+### 3. Activate Virtual Environment
 
-# \- TF-IDF Vectorization
+Windows PowerShell:
 
-# \- Unigrams (single words)
+```powershell
+.\venv\Scripts\Activate.ps1
+```
 
-# \- Bigrams (two-word combinations)
+### 4. Install Dependencies
 
-# \- Maximum features: 50,000
+```bash
+pip install -r requirements.txt
+```
 
-# \- Minimum document frequency: 2
+### 5. Run the Streamlit Application
 
-# 
+```bash
+streamlit run app.py
+```
 
-# \### Models Compared
+The application will open in your browser at:
 
-# 
+http://localhost:8501
 
-# Three model variations were tested using the same train-test split.
+### 6. Dataset Requirement
 
-# 
+Download the IMDB dataset from Kaggle and place `IMDB Dataset.csv` inside the `data` folder if you want to retrain the models.
 
-# | Model | Accuracy | Precision | Recall | F1 Score |
+The Streamlit application requires the saved `sentiment_pipeline.joblib` file.
 
-# |---|---:|---:|---:|---:|
+## Future Improvements
 
-# | TF-IDF + Logistic Regression | 90.07% | 89.25% | 91.29% | 90.26% |
+- Deploy the application online.
+- Improve sarcasm and contextual understanding.
+- Add advanced NLP models.
+- Highlight important words influencing predictions.
+- Develop a more advanced sentiment dashboard.
 
-# | TF-IDF + Bigrams + Logistic Regression | 90.67% | 89.83% | 91.88% | 90.85% |
+## Dataset Source
 
-# | TF-IDF + Multinomial Naive Bayes | 88.09% | 88.05% | 88.35% | 88.20% |
+https://www.kaggle.com/datasets/lakshmi25npathi/imdb-dataset-of-50k-movie-reviews
 
-# 
+## GitHub Repository
 
-# \### Best Model
+https://github.com/vasuthevananushan75-code/IMDB_Sentiment_Classifier
 
-# 
+## Project
 
-# TF-IDF Unigrams + Bigrams + Logistic Regression
+NeuroNLP - Semantic Text Intelligence & Sentiment Studio
 
-# 
-
-# \- Accuracy: 90.67%
-
-# \- Precision: 89.83%
-
-# \- Recall: 91.88%
-
-# \- F1 Score: 90.85%
-
-# 
-
-# The Week 2 best model improved test accuracy by 3.12 percentage points compared with the Week 1 baseline.
-
-# 
-
-# \## Model Evaluation
-
-# 
-
-# \### Precision
-
-# 
-
-# Precision measures how many reviews predicted as positive were actually positive. Higher precision means fewer false positive predictions.
-
-# 
-
-# \### Recall
-
-# 
-
-# Recall measures how many actual positive reviews the model correctly identified. Higher recall means fewer positive reviews were missed.
-
-# 
-
-# \### F1 Score
-
-# 
-
-# F1 score combines precision and recall into a single evaluation metric.
-
-# 
-
-# \## Confusion Matrix
-
-# 
-
-# The confusion matrix shows the correct and incorrect predictions made by the best model.
-
-# 
-
-# !\[Confusion Matrix](week2\_confusion\_matrix.png)
-
-# 
-
-# \## Important Words
-
-# 
-
-# The model coefficients help identify words that influence positive and negative predictions.
-
-# 
-
-# !\[Top Words](week2\_top\_words.png)
-
-# 
-
-# \### Top Positive Words
-
-# 
-
-# \- Great
-
-# \- Excellent
-
-# \- Perfect
-
-# \- Wonderful
-
-# \- Amazing
-
-# \- Brilliant
-
-# 
-
-# \### Top Negative Words
-
-# 
-
-# \- Bad
-
-# \- Worst
-
-# \- Awful
-
-# \- Boring
-
-# \- Terrible
-
-# \- Horrible
-
-# 
-
-# \## Error Analysis
-
-# 
-
-# Five incorrectly classified reviews were examined.
-
-# 
-
-# Some common challenges included:
-
-# 
-
-# \- Sarcasm and irony
-
-# \- Mixed positive and negative opinions
-
-# \- Context-dependent expressions
-
-# \- Complex sentence structures
-
-# 
-
-# The model still has limitations in understanding deeper context and negation.
-
-# 
-
-# \## Saved Machine Learning Pipeline
-
-# 
-
-# The best TF-IDF and Logistic Regression pipeline was saved using Joblib.
-
-# 
-
-# File: `sentiment\_pipeline.joblib`
-
-# 
-
-# The saved pipeline was reloaded and tested with new raw text reviews to confirm that it works correctly.
-
-# 
-
-# \## Project Files
-
-# 
-
-# \- `sentiment\_classifier.py` - Week 1 baseline model
-
-# \- `week2\_sentiment.py` - Week 2 improved model
-
-# \- `sentiment\_model.pkl` - Week 1 trained model
-
-# \- `vectorizer.pkl` - Week 1 vectorizer
-
-# \- `sentiment\_pipeline.joblib` - Complete Week 2 pipeline
-
-# \- `week2\_model\_comparison.csv` - Model comparison results
-
-# \- `week2\_confusion\_matrix.png` - Confusion matrix
-
-# \- `week2\_top\_words.png` - Important words visualization
-
-# \- `week2\_wrong\_predictions.csv` - Incorrect predictions
-
-# 
-
-# \## How to Run
-
-# 
-
-# \### 1. Clone the Repository
-
-# 
-
-# ```bash
-
-# git clone YOUR\_GITHUB\_REPOSITORY\_URL
-
-# ```
-
-# 
-
-# \### 2. Install Dependencies
-
-# 
-
-# ```bash
-
-# pip install -r requirements.txt
-
-# ```
-
-# 
-
-# \### 3. Download Dataset
-
-# 
-
-# Download the IMDB dataset from Kaggle and place `IMDB Dataset.csv` inside the `data` folder.
-
-# 
-
-# \### 4. Run Week 1
-
-# 
-
-# ```bash
-
-# python sentiment\_classifier.py
-
-# ```
-
-# 
-
-# \### 5. Run Week 2
-
-# 
-
-# ```bash
-
-# python week2\_sentiment.py
-
-# ```
-
-# 
-
-# \## Future Improvements
-
-# 
-
-# \- Hyperparameter tuning using GridSearchCV
-
-# \- Better handling of negation and sarcasm
-
-# \- Testing advanced NLP models
-
-# \- Developing a web application for sentiment prediction
-
-# 
-
-# \## Dataset Source
-
-# 
-
-# https://www.kaggle.com/datasets/lakshmi25npathi/imdb-dataset-of-50k-movie-reviews
-
-# 
-
-# \## Author
-
-# 
-
-# Machine Learning Internship Project - SkillMe
-
-# 
-
-# \*\*Project: NeuroNLP – Semantic Text Intelligence \& Sentiment Studio\*\*
-
-
-
+SkillMe Remote Machine Learning Internship
