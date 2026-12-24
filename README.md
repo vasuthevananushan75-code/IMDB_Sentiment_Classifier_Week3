@@ -36,6 +36,7 @@ Week 3 focuses on developing a user-friendly web application that allows users t
 The application uses the trained sentiment analysis pipeline developed during Week 2.
 
 **Model Details:**
+
 - Algorithm: Logistic Regression
 - Feature Extraction: TF-IDF
 - Text Features: Unigrams and Bigrams
@@ -48,6 +49,7 @@ The application uses the trained sentiment analysis pipeline developed during We
 Users can enter an individual movie or product review into the text area.
 
 The application:
+
 - Accepts user review text.
 - Validates the input.
 - Processes the review using the trained ML pipeline.
@@ -59,6 +61,7 @@ The application:
 Users can upload a CSV file containing multiple reviews.
 
 The application:
+
 - Supports CSV file uploads.
 - Detects available review columns.
 - Allows users to select the review column.
@@ -85,4 +88,65 @@ A visualization displays the distribution of Positive and Negative predictions i
 
 Users can download the batch sentiment analysis results as a CSV file.
 
-The downloaded
+The downloaded CSV file contains the original reviews, predicted sentiments and confidence scores.
+
+## Validation Testing
+
+The following validation tests were performed successfully:
+
+- Empty review validation: Passed
+- Short review validation: Passed
+- Valid review prediction: Passed
+- Batch CSV upload: Passed
+- 20 sample reviews processed: Passed
+- Empty CSV validation: Passed
+- Invalid file type validation: Passed
+- Blank row handling: Passed
+- CSV download functionality: Passed
+
+## Application Screenshots
+
+### 1. Single Review Analysis
+
+![Single Review](screenshots/single_review.png)
+
+### 2. Batch CSV Analysis
+
+![Batch Analysis](screenshots/batch_analysis.png)
+
+### 3. CSV Download
+
+![CSV Download](screenshots/csv_download.png)
+
+## Project Structure
+
+- `app.py` – Streamlit application.
+- `sentiment_pipeline.joblib` – Trained sentiment analysis pipeline.
+- `screenshots/` – Application screenshots.
+- `sample_reviews.csv` – Sample batch testing dataset.
+- `requirements.txt` – Required Python libraries.
+- `README.md` – Project documentation.
+
+## How to Run
+
+### 1. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 2. Run the Application
+
+```bash
+streamlit run app.py
+```
+
+### 3. Open in Browser
+
+Open the local URL displayed in the terminal.
+
+## Internship
+
+**SkillMe Remote Machine Learning Internship – Week 3**
+
+**Project:** NeuroNLP – Sentiment Intelligence Studio
