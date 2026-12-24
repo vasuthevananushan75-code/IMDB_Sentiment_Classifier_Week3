@@ -1,60 +1,88 @@
-﻿
-# NeuroNLP - Sentiment Analyzer Web App
+﻿# IMDB Sentiment Classifier – Week 3
 
 ## Project Overview
-An interactive sentiment analysis web application built using Python, Streamlit and Machine Learning.
 
-## Week 3 Features
+NeuroNLP is an interactive Machine Learning and Natural Language Processing (NLP) application built using Python and Streamlit.
 
-### Single Review Analysis
-- Enter movie or product reviews.
-- Predict Positive or Negative sentiment.
-- Display prediction confidence.
-- Validate empty and short reviews.
+The application analyzes movie and product reviews and predicts whether the sentiment is Positive or Negative.
 
-### Batch CSV Analysis
-- Upload CSV files.
-- Select the review column.
-- Predict sentiment for multiple reviews.
-- Display positive and negative counts.
+Week 3 focuses on developing a user-friendly web application that allows users to analyze individual reviews and multiple reviews through CSV file uploads.
+
+## Project Objectives
+
+- Develop an interactive sentiment analysis web application.
+- Predict sentiment for individual movie reviews.
+- Analyze multiple reviews using CSV uploads.
+- Display prediction confidence scores.
 - Visualize sentiment distribution.
-- Download prediction results.
+- Provide downloadable prediction results.
+- Implement input validation and error handling.
 
-### Error Handling
-- Empty text validation.
-- Invalid file type detection.
-- Empty CSV detection.
-- Blank row handling.
+## Technologies Used
 
-## Technologies
 - Python
-- Streamlit
 - Pandas
+- NumPy
 - Scikit-learn
-- Joblib
+- Streamlit
 - Matplotlib
+- Seaborn
+- Joblib
+- Machine Learning
+- Natural Language Processing (NLP)
 
-## Machine Learning Pipeline
-Uses the trained TF-IDF Unigrams + Bigrams Logistic Regression pipeline from the previous development stage.
+## Machine Learning Model
 
-## How to Run
+The application uses the trained sentiment analysis pipeline developed during Week 2.
 
-Install dependencies:
+**Model Details:**
+- Algorithm: Logistic Regression
+- Feature Extraction: TF-IDF
+- Text Features: Unigrams and Bigrams
+- Model File: `sentiment_pipeline.joblib`
 
-pip install -r requirements.txt
+## Application Features
 
-Run the application:
+### 1. Single Review Analysis
 
-streamlit run app.py
+Users can enter an individual movie or product review into the text area.
 
-Open in browser:
+The application:
+- Accepts user review text.
+- Validates the input.
+- Processes the review using the trained ML pipeline.
+- Predicts Positive or Negative sentiment.
+- Displays the prediction confidence score.
 
-http://localhost:8501
+### 2. Batch CSV Analysis
 
-## Sample Dataset
-sample_reviews.csv contains 20 sample movie reviews for batch testing.
+Users can upload a CSV file containing multiple reviews.
 
-## Project
-NeuroNLP - Semantic Text Intelligence & Sentiment Studio
+The application:
+- Supports CSV file uploads.
+- Detects available review columns.
+- Allows users to select the review column.
+- Processes multiple reviews.
+- Handles blank rows.
+- Excludes empty reviews from analysis.
+- Generates sentiment predictions for each valid review.
 
-SkillMe Remote Machine Learning Internship - Week 3
+### 3. Analysis Summary
+
+The application displays:
+
+- Total valid reviews.
+- Number of Positive reviews.
+- Number of Negative reviews.
+- Prediction results table.
+- Confidence scores.
+
+### 4. Sentiment Distribution Chart
+
+A visualization displays the distribution of Positive and Negative predictions in the uploaded dataset.
+
+### 5. Download Results
+
+Users can download the batch sentiment analysis results as a CSV file.
+
+The downloaded
