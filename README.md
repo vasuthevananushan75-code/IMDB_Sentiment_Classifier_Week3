@@ -1,22 +1,25 @@
 ﻿# IMDB Sentiment Classifier – Week 3
 
-## Project Overview
+## NeuroNLP – Sentiment Intelligence Studio
 
-NeuroNLP is an interactive Machine Learning and Natural Language Processing (NLP) application built using Python and Streamlit.
+### Project Overview
+
+NeuroNLP is an interactive Machine Learning and Natural Language Processing (NLP) application developed using Python and Streamlit.
 
 The application analyzes movie and product reviews and predicts whether the sentiment is Positive or Negative.
 
-Week 3 focuses on developing a user-friendly web application that allows users to analyze individual reviews and multiple reviews through CSV file uploads.
+Week 3 focuses on building a user-friendly web application that allows users to analyze individual reviews and multiple reviews through CSV file uploads.
 
 ## Project Objectives
 
 - Develop an interactive sentiment analysis web application.
-- Predict sentiment for individual movie reviews.
+- Predict sentiment for individual reviews.
 - Analyze multiple reviews using CSV uploads.
 - Display prediction confidence scores.
 - Visualize sentiment distribution.
 - Provide downloadable prediction results.
 - Implement input validation and error handling.
+- Create an easy-to-use interface for users.
 
 ## Technologies Used
 
@@ -37,10 +40,15 @@ The application uses the trained sentiment analysis pipeline developed during We
 
 **Model Details:**
 
-- Algorithm: Logistic Regression
-- Feature Extraction: TF-IDF
-- Text Features: Unigrams and Bigrams
-- Model File: `sentiment_pipeline.joblib`
+| Component | Description |
+|---|---|
+| Algorithm | Logistic Regression |
+| Feature Extraction | TF-IDF |
+| Text Features | Unigrams and Bigrams |
+| Model File | `sentiment_pipeline.joblib` |
+| Prediction Classes | Positive / Negative |
+
+The trained pipeline processes raw review text and generates sentiment predictions.
 
 ## Application Features
 
@@ -54,7 +62,8 @@ The application:
 - Validates the input.
 - Processes the review using the trained ML pipeline.
 - Predicts Positive or Negative sentiment.
-- Displays the prediction confidence score.
+- Displays prediction confidence scores.
+- Provides clear prediction results.
 
 ### 2. Batch CSV Analysis
 
@@ -68,7 +77,8 @@ The application:
 - Processes multiple reviews.
 - Handles blank rows.
 - Excludes empty reviews from analysis.
-- Generates sentiment predictions for each valid review.
+- Generates predictions for each valid review.
+- Displays the results in a table.
 
 ### 3. Analysis Summary
 
@@ -77,76 +87,37 @@ The application displays:
 - Total valid reviews.
 - Number of Positive reviews.
 - Number of Negative reviews.
-- Prediction results table.
+- Prediction results.
 - Confidence scores.
 
-### 4. Sentiment Distribution Chart
+### 4. Sentiment Distribution
 
 A visualization displays the distribution of Positive and Negative predictions in the uploaded dataset.
+
+This helps users understand the overall sentiment pattern.
 
 ### 5. Download Results
 
 Users can download the batch sentiment analysis results as a CSV file.
 
-The downloaded CSV file contains the original reviews, predicted sentiments and confidence scores.
+The downloaded file contains:
 
-## Validation Testing
+- Original reviews.
+- Predicted sentiments.
+- Confidence scores.
 
-The following validation tests were performed successfully:
+## Validation and Testing
 
-- Empty review validation: Passed
-- Short review validation: Passed
-- Valid review prediction: Passed
-- Batch CSV upload: Passed
-- 20 sample reviews processed: Passed
-- Empty CSV validation: Passed
-- Invalid file type validation: Passed
-- Blank row handling: Passed
-- CSV download functionality: Passed
+The following validation tests were performed:
 
-## Application Screenshots
-
-### 1. Single Review Analysis
-
-![Single Review](screenshots/single_review.png)
-
-### 2. Batch CSV Analysis
-
-![Batch Analysis](screenshots/batch_analysis.png)
-
-### 3. CSV Download
-
-![CSV Download](screenshots/csv_download.png)
-
-## Project Structure
-
-- `app.py` – Streamlit application.
-- `sentiment_pipeline.joblib` – Trained sentiment analysis pipeline.
-- `screenshots/` – Application screenshots.
-- `sample_reviews.csv` – Sample batch testing dataset.
-- `requirements.txt` – Required Python libraries.
-- `README.md` – Project documentation.
-
-## How to Run
-
-### 1. Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 2. Run the Application
-
-```bash
-streamlit run app.py
-```
-
-### 3. Open in Browser
-
-Open the local URL displayed in the terminal.
-
-## Internship
-
-**SkillMe Remote Machine Learning Internship – Week 3**
-
-**Project:** NeuroNLP – Sentiment Intelligence Studio
+| Test Case | Expected Result | Status |
+|---|---|---|
+| Empty review | Display validation message | Passed |
+| Short review | Process review | Passed |
+| Valid review | Generate prediction | Passed |
+| Batch CSV upload | Process uploaded file | Passed |
+| 20 sample reviews | Generate predictions | Passed |
+| Empty CSV | Display validation message | Passed |
+| Invalid file type | Reject unsupported file | Passed |
+| Blank rows | Handle empty rows | Passed |
+| CSV
