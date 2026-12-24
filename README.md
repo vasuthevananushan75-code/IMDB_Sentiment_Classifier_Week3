@@ -1,123 +1,50 @@
-﻿# IMDB Sentiment Classifier – Week 3
+﻿## Application Screenshots
 
-## NeuroNLP – Sentiment Intelligence Studio
+This section presents the main features and user interface of the NeuroNLP Sentiment Analysis application.
 
-### Project Overview
+### 1. Single Review Sentiment Analysis
 
-NeuroNLP is an interactive Machine Learning and Natural Language Processing (NLP) application developed using Python and Streamlit.
-
-The application analyzes movie and product reviews and predicts whether the sentiment is Positive or Negative.
-
-Week 3 focuses on building a user-friendly web application that allows users to analyze individual reviews and multiple reviews through CSV file uploads.
-
-## Project Objectives
-
-- Develop an interactive sentiment analysis web application.
-- Predict sentiment for individual reviews.
-- Analyze multiple reviews using CSV uploads.
-- Display prediction confidence scores.
-- Visualize sentiment distribution.
-- Provide downloadable prediction results.
-- Implement input validation and error handling.
-- Create an easy-to-use interface for users.
-
-## Technologies Used
-
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- Streamlit
-- Matplotlib
-- Seaborn
-- Joblib
-- Machine Learning
-- Natural Language Processing (NLP)
-
-## Machine Learning Model
-
-The application uses the trained sentiment analysis pipeline developed during Week 2.
-
-**Model Details:**
-
-| Component | Description |
-|---|---|
-| Algorithm | Logistic Regression |
-| Feature Extraction | TF-IDF |
-| Text Features | Unigrams and Bigrams |
-| Model File | `sentiment_pipeline.joblib` |
-| Prediction Classes | Positive / Negative |
-
-The trained pipeline processes raw review text and generates sentiment predictions.
-
-## Application Features
-
-### 1. Single Review Analysis
-
-Users can enter an individual movie or product review into the text area.
-
-The application:
-
-- Accepts user review text.
-- Validates the input.
-- Processes the review using the trained ML pipeline.
-- Predicts Positive or Negative sentiment.
-- Displays prediction confidence scores.
-- Provides clear prediction results.
-
-### 2. Batch CSV Analysis
-
-Users can upload a CSV file containing multiple reviews.
-
-The application:
-
-- Supports CSV file uploads.
-- Detects available review columns.
-- Allows users to select the review column.
-- Processes multiple reviews.
-- Handles blank rows.
-- Excludes empty reviews from analysis.
-- Generates predictions for each valid review.
-- Displays the results in a table.
-
-### 3. Analysis Summary
+Users can enter an individual movie or product review and instantly receive a sentiment prediction.
 
 The application displays:
+- Original review text
+- Predicted sentiment (Positive or Negative)
+- Prediction confidence score
+- Visual prediction result
 
-- Total valid reviews.
-- Number of Positive reviews.
-- Number of Negative reviews.
-- Prediction results.
-- Confidence scores.
+![Single Review Sentiment Analysis](screenshots/single_review.png)
 
-### 4. Sentiment Distribution
+### 2. Batch CSV Sentiment Analysis
 
-A visualization displays the distribution of Positive and Negative predictions in the uploaded dataset.
+Users can upload a CSV file containing multiple reviews and analyze their sentiments simultaneously.
 
-This helps users understand the overall sentiment pattern.
+The application allows users to:
+- Upload a CSV file.
+- Select the appropriate review column.
+- Process multiple reviews automatically.
+- View individual sentiment predictions.
+- Examine prediction confidence scores.
+- View the overall sentiment distribution.
 
-### 5. Download Results
+![Batch CSV Sentiment Analysis](screenshots/batch_analysis.png)
 
-Users can download the batch sentiment analysis results as a CSV file.
+### 3. Download Sentiment Analysis Results
 
-The downloaded file contains:
+After completing batch analysis, users can download the prediction results as a CSV file for further analysis.
 
-- Original reviews.
-- Predicted sentiments.
-- Confidence scores.
+The downloaded results include:
+- Original review text
+- Predicted sentiment
+- Prediction confidence score
 
-## Validation and Testing
+![CSV Download Results](screenshots/csv_download.png)
 
-The following validation tests were performed:
+### Screenshot Summary
 
-| Test Case | Expected Result | Status |
-|---|---|---|
-| Empty review | Display validation message | Passed |
-| Short review | Process review | Passed |
-| Valid review | Generate prediction | Passed |
-| Batch CSV upload | Process uploaded file | Passed |
-| 20 sample reviews | Generate predictions | Passed |
-| Empty CSV | Display validation message | Passed |
-| Invalid file type | Reject unsupported file | Passed |
-| Blank rows | Handle empty rows | Passed |
-| CSV
+| Screenshot | Main Feature |
+|---|---|
+| Single Review Analysis | Individual sentiment prediction |
+| Batch CSV Analysis | Multiple review predictions |
+| CSV Download | Export prediction results |
+
+All screenshots demonstrate the main functionalities of the NeuroNLP Streamlit application.
